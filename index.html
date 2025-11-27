@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>船舶交通流轨迹可视化分析系统</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <h1>船舶交通流分析系统</h1>
+            
+            <!-- 数据加载区域 -->
+            <div class="section">
+                <h2>数据加载</h2>
+                <input type="file" id="aisFileInput" accept=".csv" />
+                <button id="loadDataBtn" class="btn">加载数据</button>
+                <div id="dataInfo" class="info"></div>
+            </div>
+
+            <!-- 船舶筛选区域 -->
+            <div class="section">
+                <h2>船舶筛选</h2>
+                <input type="text" id="mmsiFilter" placeholder="输入MMSI筛选" />
+                <button id="filterBtn" class="btn">筛选</button>
+                <button id="clearFilterBtn" class="btn">清除筛选</button>
+                <div id="shipCount" class="info"></div>
+            </div>
+
+            <!-- 分析工具区域 -->
+            <div class="section">
+                <h2>分析工具</h2>
+                <button id="drawAreaBtn" class="btn">选择分析区域</button>
+                <button id="drawCrossSectionBtn" class="btn">绘制横截面</button>
+                <button id="analyzeBtn" class="btn">执行分析</button>
+                <button id="clearAnalysisBtn" class="btn">清除分析</button>
+            </div>
+
+            <!-- 可视化选项 -->
+            <div class="section">
+                <h2>可视化选项</h2>
+                <label>
+                    <input type="checkbox" id="showTrajectories" checked />
+                    显示轨迹
+                </label>
+                <label>
+                    <input type="checkbox" id="showHeatmap" />
+                    显示热力图
+                </label>
+                <label>
+                    <input type="checkbox" id="showStats" />
+                    显示统计信息
+                </label>
+            </div>
+
+            <!-- 统计结果显示 -->
+            <div class="section">
+                <h2>统计分析结果</h2>
+                <div id="statsResults" class="stats-results">
+                    <div class="stat-item">
+                        <span class="stat-label">交通流量:</span>
+                        <span id="trafficFlow" class="stat-value">-</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">平均速度:</span>
+                        <span id="avgSpeed" class="stat-value">-</span> 节
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">船舶密度:</span>
+                        <span id="shipDensity" class="stat-value">-</span> 艘/km²
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">船舶数量:</span>
+                        <span id="shipNumber" class="stat-value">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 地图区域 -->
+        <div class="map-container">
+            <div id="map"></div>
+            <div class="map-controls">
+                <button id="resetViewBtn" class="btn-small">重置视图</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/Leaflet/Leaflet.heat@gh-pages/dist/leaflet-heat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
